@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Motivation Engine — Bright & Clean</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="brand">
+          <div class="logo">M</div>
+          <div>
+            <h1>Motivation Engine</h1>
+            <p class="lead">
+              Bright &amp; Clean — твой визуальный двигатель мотивации
+            </p>
+          </div>
+        </div>
+        <div class="today-bubble">
+          <strong id="streak">Стрик: 0</strong> ·
+          <span class="muted"
+            >Сегодня: <span id="todayCount">0</span> задач</span
+          >
+        </div>
+      </header>
+
+      <main>
+        <section>
+          <div class="card">
+            <div class="progress-big">
+              <div class="meter">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <strong id="progTitle">Сегодня жалпы прогресс</strong>
+                  <div id="percentLabel">0%</div>
+                </div>
+                <div class="bar" style="margin-top: 10px">
+                  <div class="fill" id="progressFill"></div>
+                </div>
+                <div class="meta">
+                  Көрүнүп турган прогресс — мотивациянын мотору. (Сенде
+                  <span id="doneCount">0</span> /
+                  <span id="totalCount">0</span>)
+                </div>
+              </div>
+              <div style="width: 170px; text-align: center">
+                <div style="font-size: 12px; color: var(--muted)">
+                  Узак мөөнөттүү максат
+                </div>
+                <div
+                  style="font-weight: 700; font-size: 16px; margin-top: 6px"
+                  id="longGoal"
+                >
+                  Учурда максат жок
+                </div>
+              </div>
+            </div>
+
+            <div class="tasks" id="taskList" style="margin-top: 16px">
+              <!-- task items go here -->
+            </div>
+
+            <div
+              style="
+                display: flex;
+                gap: 8px;
+                margin-top: 12px;
+                align-items: center;
+              "
+            >
+              <input
+                id="newTaskInput"
+                placeholder="Жаңы тапшырма кошуу: жазып кой"
+                style="
+                  flex: 1;
+                  padding: 10px;
+                  border-radius: 10px;
+                  border: 1px solid #eef2ff;
+                "
+              />
+              <button id="addTaskBtn" class="btn">Кошуу</button>
+            </div>
+
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                flex-wrap: wrap;
+                margin-top: 12px;
+              "
+            >
+              <button
+                id="clearDone"
+                style="
+                  background: #fff;
+                  border: 1px solid #f1f5f9;
+                  padding: 8px 10px;
+                  border-radius: 10px;
+                  cursor: pointer;
+                "
+              >
+                Done тазалоо
+              </button>
+              <button
+                id="exportBtn"
+                style="
+                  background: #fff;
+                  border: 1px solid #f1f5f9;
+                  padding: 8px 10px;
+                  border-radius: 10px;
+                  cursor: pointer;
+                "
+              >
+                Экспорт
+              </button>
+              <div
+                style="margin-left: auto; color: var(--muted); font-size: 13px"
+              >
+                Автосактоодо (localStorage)
+              </div>
+            </div>
+
+            <div class="pomodoro">
+              <div class="timer card" id="timerCard">
+                <div style="font-size: 12px; color: var(--muted)">Pomodoro</div>
+                <div class="time" id="timeDisplay">25:00</div>
+                <div
+                  style="font-size: 12px; color: var(--muted); margin-top: 6px"
+                  id="phase"
+                >
+                  Work
+                </div>
+              </div>
+              <div class="controls">
+                <div style="display: flex; gap: 8px">
+                  <button class="start" id="startBtn">Start</button>
+                  <button id="pauseBtn">Pause</button>
+                  <button id="stopBtn">Stop</button>
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <input
+                    id="workMin"
+                    type="number"
+                    value="25"
+                    style="
+                      width: 70px;
+                      padding: 8px;
+                      border-radius: 8px;
+                      border: 1px solid #eef2ff;
+                    "
+                  />
+                  work min
+                </div>
+                <div style="font-size: 12px; color: var(--muted)">
+                  Pomodoro helps focus — small wins = big dopamine
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px">
+            <h3 style="margin: 0 0 10px 0">Дневник — быстро</h3>
+            <textarea
+              id="diary"
+              placeholder="3 кратких пункта: что сделал, что трудно, настроение (эмодзи)"
+            ></textarea>
+            <div style="display: flex; gap: 8px; margin-top: 8px">
+              <button id="saveDiary" class="btn">Сактоо</button>
+              <div style="margin-left: auto; color: var(--muted)">
+                Дата: <span id="diaryDate">—</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sidebar">
+            <div class="card section">
+              <div class="mini-stat">
+                <div>Уровень:</div>
+                <div id="level">1</div>
+              </div>
+              <div
+                style="
+                  height: 12px;
+                  margin-top: 8px;
+                  border-radius: 999px;
+                  background: #f1f5f9;
+                "
+              >
+                <div
+                  id="levelFill"
+                  style="
+                    height: 100%;
+                    width: 10%;
+                    background: linear-gradient(
+                      90deg,
+                      var(--accent),
+                      var(--accent-2)
+                    );
+                    border-radius: 999px;
+                  "
+                ></div>
+              </div>
+            </div>
+
+            <div class="card section">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <strong>Ачивки</strong><button id="resetAch">Reset</button>
+              </div>
+              <div class="achievements" id="achList" style="margin-top: 8px">
+                <!-- badges -->
+              </div>
+            </div>
+
+            <div class="card section">
+              <strong>Напоминания & Уведомления</strong>
+              <div
+                style="margin-top: 8px; font-size: 13px; color: var(--muted)"
+              >
+                Уведомления будут показываться в браузере — бекенд не нужен
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 8px">
+                <input
+                  id="reminderTime"
+                  type="time"
+                  style="
+                    flex: 1;
+                    padding: 8px;
+                    border-radius: 8px;
+                    border: 1px solid #eef2ff;
+                  "
+                />
+                <button id="setReminder" class="btn">Установить</button>
+              </div>
+              <div
+                style="margin-top: 8px; font-size: 13px; color: var(--muted)"
+              >
+                Если таск близок к дедлайну — система даст пуш и баннер
+              </div>
+            </div>
+
+            <div class="card section">
+              <strong>Советы</strong>
+              <ul style="margin: 8px 0 0 18px; color: var(--muted)">
+                <li>Пиши коротко — 1 таск = 1 действие</li>
+                <li>Используй Pomodoro: 25/5</li>
+                <li>Награждай себя за маленькие победы</li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="muted">
+        Система работает офлайн — открой файл в браузере. Сохраняется в
+        LocalStorage.
+      </footer>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+    <script src="./one.js"></script>
+  </body>
+</html>
